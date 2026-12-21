@@ -1,3 +1,4 @@
+from dotenv import load_dotenv
 from flask import Flask, render_template, request
 import pandas as pd
 from textblob import TextBlob
@@ -8,7 +9,9 @@ import os
 
 app = Flask(__name__)
 
-API_KEY = "YOUR_API_KEY"  # Replace with your actual API key
+load_dotenv()
+API_KEY = os.getenv("YOUTUBE_API_KEY")# Replace with your actual API key
+print("YouTube API Key Loaded:", bool(API_KEY)) 
 
 def get_youtube_comments(video_id, api_key):
     youtube = build('youtube', 'v3', developerKey=api_key)
@@ -120,4 +123,4 @@ def index():
         results = list(zip(all_comments[:90], sentiments[:90], suggestions[:90]))
     return render_template('index.html', results=results, chart_url=chart_url)
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()
